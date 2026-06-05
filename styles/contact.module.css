@@ -1,0 +1,24 @@
+.section{
+  background:linear-gradient(140deg,#fce0f0 0%,#ece0ff 45%,#dce8ff 100%);
+  text-align:center;
+}
+
+.email{
+  font-family:var(--font-playfair),serif;
+  font-size:clamp(1.4rem,3.5vw,2.2rem);
+  font-style:italic;color:#7a4dc0;margin:1rem 0 0.8rem;
+}
+
+.note{font-size:0.85rem;color:#9b78c8;margin-bottom:2.5rem;font-weight:300}
+
+.btns{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+
+.btn{
+  padding:0.75rem 2rem;border-radius:100px;
+  border:1.5px solid rgba(180,130,220,0.4);
+  color:#7a4dc0;text-decoration:none;
+  font-size:0.82rem;font-weight:500;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(8px);transition:all 0.25s;
+}
+.btn:hover{background:#9b6dca;color:#fff;border-color:#9b6dca}

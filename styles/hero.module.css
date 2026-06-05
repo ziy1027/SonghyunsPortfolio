@@ -1,0 +1,92 @@
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+.heroBg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 70% at 10% 30%, rgba(255,150,210,0.75) 0%, transparent 52%),
+    radial-gradient(ellipse 75% 80% at 88% 15%, rgba(185,155,255,0.7) 0%, transparent 52%),
+    radial-gradient(ellipse 65% 85% at 55% 90%, rgba(145,205,255,0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 45% at 78% 70%, rgba(255,195,155,0.45) 0%, transparent 45%),
+    radial-gradient(ellipse 40% 40% at 30% 75%, rgba(200,160,255,0.5) 0%, transparent 45%),
+    linear-gradient(140deg, #fce0f0 0%, #ede0ff 35%, #dce8ff 65%, #e8f8ff 100%);
+  animation:holoBg 10s ease-in-out infinite alternate;
+}
+
+.sparkle{
+  position:absolute;
+  background:rgba(255,255,255,0.95);
+  border-radius:50%;
+  animation:twinkle var(--d,3s) ease-in-out infinite;
+  animation-delay:var(--dl,0s);
+  pointer-events:none;
+}
+
+.content{
+  position:relative;z-index:1;
+  text-align:center;padding:2rem;
+  animation:fadeUp 1s ease both;
+}
+
+.title{
+  font-family:var(--font-playfair),serif;
+  font-size:clamp(3.2rem,9vw,7.5rem);
+  font-weight:700;font-style:italic;
+  color:#fff;
+  text-shadow:0 2px 40px rgba(140,70,200,0.25),0 0 80px rgba(200,140,255,0.2);
+  line-height:1.05;letter-spacing:-0.02em;
+}
+
+.sub{
+  margin-top:1.2rem;font-size:0.85rem;
+  color:rgba(255,255,255,0.8);
+  letter-spacing:0.25em;text-transform:uppercase;
+  font-weight:300;animation:fadeUp 1s ease 0.25s both;
+}
+
+.cta{
+  margin-top:2.5rem;display:inline-block;
+  padding:0.8rem 2.5rem;border-radius:100px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,0.5);
+  color:#fff;font-size:0.82rem;
+  letter-spacing:0.1em;text-decoration:none;font-weight:500;
+  transition:all 0.3s;animation:fadeUp 1s ease 0.45s both;
+}
+.cta:hover{background:rgba(255,255,255,0.4)}
+
+.scrollLine{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.6rem;
+  animation:scrollBob 2.5s ease-in-out infinite;
+}
+.scrollLine span{
+  font-size:0.65rem;letter-spacing:0.2em;
+  color:rgba(255,255,255,0.6);text-transform:uppercase;
+}
+.scrollLine::after{
+  content:'';width:1px;height:45px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.5),transparent);
+}
+
+@keyframes holoBg{
+  0%  {filter:hue-rotate(0deg)  brightness(1)    saturate(1)}
+  40% {filter:hue-rotate(12deg) brightness(1.04) saturate(1.1)}
+  100%{filter:hue-rotate(-8deg) brightness(0.97) saturate(0.95)}
+}
+@keyframes twinkle{
+  0%,100%{opacity:0;transform:scale(0.4)}
+  50%    {opacity:1;transform:scale(1.6)}
+}
+@keyframes scrollBob{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%    {transform:translateX(-50%) translateY(8px)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px)}
+  to  {opacity:1;transform:translateY(0)}
+}

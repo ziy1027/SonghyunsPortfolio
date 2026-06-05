@@ -1,0 +1,71 @@
+.section{background:#0d0d1a}
+
+/* section-header color overrides for dark bg */
+.section :global(.section-eyebrow){color:#7b6fa0}
+.section :global(.section-title){color:#e8e0ff}
+.section :global(.section-title em){color:#b89eff}
+
+.grid{max-width:500px;margin:0 auto}
+
+.card{
+  border-radius:22px;overflow:hidden;
+  border:1px solid #2a2040;background:#13112a;
+  transition:transform 0.35s cubic-bezier(.16,1,.3,1),box-shadow 0.35s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 24px 60px rgba(100,60,200,0.25);
+}
+
+.thumb{
+  height:200px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#050510,#0d0830,#0a0525);
+}
+
+.starBg{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 35% 60%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(2px 2px at 70% 75%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 25% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 10% 65%, rgba(200,180,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 45%, rgba(255,255,255,0.7) 0%, transparent 100%);
+  animation:starTwinkle 4s ease-in-out infinite alternate;
+}
+
+.thumbContent{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+}
+.thumbIcon{font-size:2.5rem}
+.thumbTitle{
+  font-family:var(--font-playfair),serif;
+  font-size:1.8rem;font-weight:700;font-style:italic;
+  color:rgba(255,255,255,0.9);
+  text-shadow:0 0 20px rgba(180,140,255,0.5);
+}
+
+.body{padding:1.6rem}
+.cardName{font-size:1.2rem;font-weight:700;color:#e8e0ff;margin-bottom:0.5rem}
+.sub{font-size:0.8rem;color:#7b6fa0;margin-bottom:0.8rem;font-weight:300}
+.desc{font-size:0.82rem;color:#8878aa;line-height:1.8;margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem}
+.tag{
+  padding:0.2rem 0.7rem;border-radius:100px;
+  font-size:0.7rem;background:#1e1640;color:#b89eff;
+  border:1px solid #2e2060;
+}
+
+@keyframes starTwinkle{
+  0%  {opacity:0.6}
+  50% {opacity:1}
+  100%{opacity:0.7}
+}
